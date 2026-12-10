@@ -1,0 +1,34 @@
+drop materialized view if exists bi.report_production_allocation;
+create materialized view bi.report_production_allocation as
+(
+    select 
+        r.reporting_year_id as reporting_year,
+        o.legal_name as operator_legal_name,
+        op.name as operation_name,
+        p.name as product_name,
+        p.unit as product_unit,
+        p.is_regulated,
+        ec.category_name as emission_category,
+        rpea.allocated_quantity as tco2e_allocated_to_product,
+        rv.is_latest_submitted,
+        rpea.id as report_product_emission_allocation_id,
+        rv.id as report_version_id,
+        p.id as product_id,
+		op.id as operation_id,
+		o.id as operator_id
+    from erc.report_product_emission_allocation rpea
+    join erc.report_product rp
+        on rpea.report_product_id = rp.id
+    join erc.regulated_product p
+        on rp.product_id = p.id
+    join erc.emission_category ec
+        on rpea.emission_category_id = ec.id
+    join erc.report_version rv 
+        on rpea.report_version_id = rv.id
+    join erc.report r
+        on rv.report_id = r.id
+    join erc.operation op
+        on r.operation_id = op.id
+    join erc.operator o
+        on r.operator_id = o.id
+);

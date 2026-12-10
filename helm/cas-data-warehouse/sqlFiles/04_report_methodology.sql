@@ -1,0 +1,34 @@
+drop materialized view if exists bi.report_methodology;
+create materialized view bi.report_methodology as
+(
+    with x as(
+        select 
+                
+                m.name,
+                kv.key,
+                kv.value, 
+                rv.is_latest_submitted,
+                rm.id as report_methodology_id,
+                rm.report_emission_id, 
+                rm.report_version_id
+                
+            from erc.report_methodology rm
+            join erc.methodology m
+                on m.id = rm.methodology_id
+            join erc.report_version rv
+                on rv.id = rm.report_version_id,
+            lateral jsonb_each_text(rm.json_data) AS kv
+                where kv.key not like '%FieldUnits'
+        ) 
+    select 
+        x.name, 
+        x.key as methodology_name, 
+        x.value, 
+        rf.field_units, 
+        x.is_latest_submitted, 
+        x.report_methodology_id, 
+        x.report_emission_id, 
+        x.report_version_id 
+    from x 
+    join erc.reporting_field rf on rf.slug = x.key
+);
