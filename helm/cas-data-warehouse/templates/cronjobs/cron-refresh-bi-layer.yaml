@@ -1,0 +1,92 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ template "cas-data-warehouse.fullname" . }}-refresh-bi-layer
+  labels:
+{{ include "cas-data-warehouse.labels" . | indent 4 }}
+  annotations:
+    "helm.sh/hook": "post-upgrade,post-install"
+    "helm.sh/hook-delete-policy": "before-hook-creation"
+    "helm.sh/hook-weight": "-5"
+spec:
+  # suspend: true # This cron job is intended to be triggered manually
+  schedule: "5 * * * *"
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 600
+      template:
+        metadata:
+          labels:
+{{ include "cas-data-warehouse.labels" . | indent 14 }}
+        spec:
+          activeDeadlineSeconds: 600
+          restartPolicy: Never
+          containers:
+            - env:
+                - name: WAREHOUSE_USER
+                  valueFrom:
+                    secretKeyRef:
+                      key: user
+                      name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+                - name: WAREHOUSE_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      key: password
+                      name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+                - name: WAREHOUSE_DATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      key: dbname
+                      name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+                - name: WAREHOUSE_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      key: host
+                      name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+                - name: WAREHOUSE_PORT
+                  valueFrom:
+                    secretKeyRef:
+                      key: port
+                      name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+                - name: MATERIALIZED_VIEWS
+                  value: {{ join "," .Values.materializedViews | quote }}
+              name: {{ template "cas-data-warehouse.fullname" . }}-bciers-import
+              image: postgres:17
+              resources:
+                limits:
+                  cpu: 500m
+                  memory: 128Mi
+                requests:
+                  cpu: 100m
+                  memory: 64Mi
+              volumeMounts:
+                - mountPath: /pgpass
+                  name: pgpass
+              command:
+                - /usr/bin/env
+                - bash
+                - -c
+                - |
+                  set -euo pipefail;
+                  echo "Refreshing Materialized Views in Business Intelligence schema...";
+
+                  export PGHOST=$WAREHOUSE_HOST;
+                  export PGPORT=$WAREHOUSE_PORT;
+                  export PGUSER=$WAREHOUSE_USER;
+                  export PGPASSWORD=$WAREHOUSE_PASSWORD
+
+                  # Read the comma-separated env var into a Bash array
+                  IFS=',' read -ra MV_ARRAY <<< "${MATERIALIZED_VIEWS:-}"
+
+                  # Iterate over the array
+                  for item in "${MV_ARRAY[@]}"; do
+                    psql -c "refresh materialized view bi.$item with data"
+                  done                  
+
+                  echo "BI schema refresh completed successfully.";
+          volumes:
+          - name: pgpass
+            emptyDir:
+              sizeLimit: 50Mi
