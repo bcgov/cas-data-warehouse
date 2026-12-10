@@ -5,12 +5,12 @@ metadata:
   labels:
 {{ include "cas-data-warehouse.labels" . | indent 4 }}
   annotations:
-    "helm.sh/hook": "pre-upgrade,pre-install"
+    "helm.sh/hook": "post-upgrade,post-install"
     "helm.sh/hook-delete-policy": "before-hook-creation"
     "helm.sh/hook-weight": "-5"
 spec:
-  suspend: true # This cron job is intended to be triggered manually
-  schedule: "0 * * * *"
+  # suspend: true # This cron job is intended to be triggered manually
+  schedule: "5 * * * *"
   successfulJobsHistoryLimit: 1
   jobTemplate:
     spec:
@@ -50,16 +50,6 @@ spec:
                     secretKeyRef:
                       key: port
                       name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
-                - name: BCIERS_USER
-                  value: {{ index $bciers.data "user" | b64dec }}
-                - name: BCIERS_PASSWORD
-                  value: {{ index $bciers.data "password" | b64dec }}
-                - name: BCIERS_DATABASE
-                  value: {{ index $bciers.data "dbname" | b64dec }}
-                - name: BCIERS_PORT
-                  value: "5432"
-                - name: BCIERS_HOST
-                  value: {{ .Values.import.bciers.service }}.{{ .Values.import.bciers.namespace }}-{{ .Values.environment | default "dev" }}.svc.cluster.local
                 - name: MATERIALIZED_VIEWS
                   value: {{ join "," .Values.materializedViews | quote }}
               name: {{ template "cas-data-warehouse.fullname" . }}-bciers-import

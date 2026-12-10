@@ -87,7 +87,7 @@ pg:
 
 materializedViews:
   - report_emission
-  - repoort_fuel
+  - report_fuel
   - report_compliance_summary
   - report_methodology
   - report_production_allocation
