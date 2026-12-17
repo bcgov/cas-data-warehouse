@@ -13,7 +13,7 @@ namespace = os.getenv('CIIP_NAMESPACE')
 
 import_data_sources_args = {
     **default_dag_args,
-    'start_date': YESTERDAY,
+    'start_date': START_DATE,
     'is_paused_upon_creation': False
 }
 
