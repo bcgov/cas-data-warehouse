@@ -31,3 +31,5 @@ create materialized view curated.report_compliance_summary as
 	join erc.compliance_report_version crv
 		on rcs.id = crv.report_compliance_summary_id
 );
+
+comment on materialized_view curated.report_emission is 'A curated materialized view of calculated compliance summary data in the obps database. Base table is erc.report_compliance_summary.'

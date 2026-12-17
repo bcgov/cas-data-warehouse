@@ -33,3 +33,5 @@ create materialized view curated.report_production_allocation as
     join erc.operator o
         on r.operator_id = o.id
 );
+
+comment on materialized_view curated.report_emission is 'A curated materialized view of reported product-emission allocation data in the obps database. Base table is erc.report_product_emission_allocation.'

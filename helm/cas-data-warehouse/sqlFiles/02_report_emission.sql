@@ -40,3 +40,5 @@ create materialized view curated.report_emission as
 	join erc.gas_type gt
 		on re.gas_type_id = gt.id
 );
+
+comment on materialized_view curated.report_emission is 'A curated materialized view of reported emission data in the obps database. Raw base table is erc.report_emission.'

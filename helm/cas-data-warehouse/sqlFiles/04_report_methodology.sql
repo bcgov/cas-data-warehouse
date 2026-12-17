@@ -40,3 +40,5 @@ create materialized view curated.report_methodology as
     from x 
     join erc.reporting_field rf on rf.slug = x.key
 );
+
+comment on materialized_view curated.report_emission is 'A curated materialized view of reported methodology data in the obps database. Base table is erc.report_methodology.'
