@@ -34,4 +34,11 @@ create materialized view curated.report_production_allocation as
         on r.operator_id = o.id
 );
 
+create index report_prod_alloc_report_prod_alloc_id_fkey_idx on curated.report_emisison (report_product_emission_allocation_id)
+create index report_prod_alloc_facility_report_id_fkey_idx on curated.report_emisison (facility_report_id)
+create index report_prod_alloc_report_version_id_fkey_idx on curated.report_emisison (report_version_id)
+create index report_prod_alloc_product_id_fkey_idx on curated.report_emisison (product_id)
+create index report_prod_alloc_operation_id_fkey_idx on curated.report_emisison (operation_id)
+create index report_prod_alloc_operator_id_fkey_idx on curated.report_emisison (operator_id)
+
 comment on materialized_view curated.report_emission is 'A curated materialized view of reported product-emission allocation data in the obps database. Base table is erc.report_product_emission_allocation.'
