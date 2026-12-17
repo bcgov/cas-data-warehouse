@@ -1,12 +1,12 @@
 dependencies:
 - name: cas-postgres-cluster
   repository: https://bcgov.github.io/cas-postgres
-  version: 1.2.0
+  version: 1.4.1
 - name: cas-airflow-dag-trigger
   repository: https://bcgov.github.io/cas-airflow
   version: 1.2.2
 - name: cas-airflow-dag-trigger
   repository: https://bcgov.github.io/cas-airflow
   version: 1.2.2
-digest: sha256:a48c3b956d55cab60719a8d2829c93f8628222ce5f9936cbd93bc572676f0479
-generated: "2025-10-10T15:14:32.180466316-06:00"
+digest: sha256:75e3c5b6e6ea2579c5d9c08c1ab0211db466188605b031c51a0b2aa868c7fdc9
+generated: "2026-12-17T13:47:50.57874-07:00"

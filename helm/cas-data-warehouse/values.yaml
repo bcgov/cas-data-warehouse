@@ -75,6 +75,7 @@ pg:
     bucketName: datawhse-bckups
 
   terraform-bucket-provision:
+    enabled: false
     terraform:
       # example syntax: '["bucketName"]'
       namespace_apps: '["datawhse-bckups"]'
@@ -84,3 +85,10 @@ pg:
   # To configure a KNP allowing external access, for metabase for example
   external-access:
     enabled: false
+
+materializedViews:
+  - report_emission
+  - report_fuel
+  - report_compliance_summary
+  - report_methodology
+  - report_production_allocation

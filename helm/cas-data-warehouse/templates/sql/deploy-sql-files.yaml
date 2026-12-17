@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ template "cas-data-warehouse.fullname" . }}-deploy-sql-files
+  labels:
+{{ include "cas-data-warehouse.labels" . | indent 4 }}
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "5"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+{{ include "cas-data-warehouse.labels" . | indent 8 }}
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: psql-runner
+          image: postgres:16-alpine
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  key: user
+                  name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+            - name: PGDATABASE
+              valueFrom:
+                secretKeyRef:
+                  key: dbname
+                  name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+            - name: PGHOST
+              valueFrom:
+                secretKeyRef:
+                  key: host
+                  name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+            - name: PGPORT
+              valueFrom:
+                secretKeyRef:
+                  key: port
+                  name: {{ template "cas-data-warehouse.fullname" . }}-pg-pguser-datawarehouse
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              for f in /sql/*.sql; do
+                echo "Running $f..."
+                psql -v ON_ERROR_STOP=1 -f "$f"
+              done
+          volumeMounts:
+            - name: sql-files
+              mountPath: /sql
+      volumes:
+        - name: sql-files
+          configMap:
+            name: {{ template "cas-data-warehouse.fullname" . }}-sql-files
