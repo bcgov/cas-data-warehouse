@@ -32,10 +32,10 @@ create materialized view curated.report_compliance_summary as
 		on rcs.id = crv.report_compliance_summary_id
 );
 
-create index report_comp_summary_report_comp_summary_id_fkey_idx on curated.report_emisison (report_compliance_summary_id)
-create index report_comp_summary_report_version_id_fkey_idx on curated.report_emisison (report_version_id)
-create index report_comp_summary_comp_report_version_id_fkey_idx on curated.report_emisison (compliance_report_version_id)
-create index report_comp_summary_operation_id_fkey_idx on curated.report_emisison (operation_id)
-create index report_comp_summary_operator_id_fkey_idx on curated.report_emisison (operator_id)
+create index report_comp_summary_report_comp_summary_id_fkey_idx on curated.report_compliance_summary (report_compliance_summary_id);
+create index report_comp_summary_report_version_id_fkey_idx on curated.report_compliance_summary (report_version_id);
+create index report_comp_summary_comp_report_version_id_fkey_idx on curated.report_compliance_summary (compliance_report_version_id);
+create index report_comp_summary_operation_id_fkey_idx on curated.report_compliance_summary (operation_id);
+create index report_comp_summary_operator_id_fkey_idx on curated.report_compliance_summary (operator_id);
 
-comment on materialized_view curated.report_emission is 'A curated materialized view of calculated compliance summary data in the obps database. Base table is erc.report_compliance_summary.'
+comment on materialized view curated.report_compliance_summary is 'A curated materialized view of calculated compliance summary data in the obps database. Base table is erc.report_compliance_summary.';

@@ -41,10 +41,10 @@ create materialized view curated.report_emission as
 		on re.gas_type_id = gt.id
 );
 
-create index report_emission_report_emission_id_fkey_idx on curated.report_emisison (report_emission_id)
-create index report_emission_report_version_id_fkey_idx on curated.report_emisison (report_version_id)
-create index report_emission_facility_id_fkey_idx on curated.report_emisison (facility_id)
-create index report_emission_operation_id_fkey_idx on curated.report_emisison (operation_id)
-create index report_emission_operator_id_fkey_idx on curated.report_emisison (operator_id)
+create index report_emission_report_emission_id_fkey_idx on curated.report_emission (report_emission_id);
+create index report_emission_report_version_id_fkey_idx on curated.report_emission (report_version_id);
+create index report_emission_facility_id_fkey_idx on curated.report_emission (facility_id);
+create index report_emission_operation_id_fkey_idx on curated.report_emission (operation_id);
+create index report_emission_operator_id_fkey_idx on curated.report_emission (operator_id);
 
-comment on materialized_view curated.report_emission is 'A curated materialized view of reported emission data in the obps database. Raw base table is erc.report_emission.'
+comment on materialized view curated.report_emission is 'A curated materialized view of reported emission data in the obps database. Raw base table is erc.report_emission.';

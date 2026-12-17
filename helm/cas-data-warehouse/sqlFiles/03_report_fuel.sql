@@ -42,10 +42,10 @@ create materialized view curated.report_fuel as
         on r.operator_id = o.id
 );
 
-create index report_fuel_report_fuel_id_fkey_idx on curated.report_emisison (report_fuel_id)
-create index report_fuel_report_version_id_fkey_idx on curated.report_emisison (report_version_id)
-create index report_fuel_facility_id_fkey_idx on curated.report_emisison (facility_id)
-create index report_fuel_operation_id_fkey_idx on curated.report_emisison (operation_id)
-create index report_fuel_operator_id_fkey_idx on curated.report_emisison (operator_id)
+create index report_fuel_report_fuel_id_fkey_idx on curated.report_fuel (report_fuel_id);
+create index report_fuel_report_version_id_fkey_idx on curated.report_fuel (report_version_id);
+create index report_fuel_facility_id_fkey_idx on curated.report_fuel (facility_id);
+create index report_fuel_operation_id_fkey_idx on curated.report_fuel (operation_id);
+create index report_fuel_operator_id_fkey_idx on curated.report_fuel (operator_id);
 
-comment on materialized_view curated.report_emission is 'A curated materialized view of reported fuel data in the obps database. Base table is erc.report_fuel.'
+comment on materialized view curated.report_fuel is 'A curated materialized view of reported fuel data in the obps database. Base table is erc.report_fuel.';

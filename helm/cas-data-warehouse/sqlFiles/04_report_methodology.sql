@@ -41,9 +41,9 @@ create materialized view curated.report_methodology as
     join erc.reporting_field rf on rf.slug = x.key
 );
 
-create index report_methodology_report_methodology_id_fkey_idx on curated.report_emisison (report_methodology_id)
-create index report_methodology_report_emission_id_fkey_idx on curated.report_emisison (report_emission_id)
-create index report_methodology_facility_report_id_fkey_idx on curated.report_emisison (facility_report_id)
-create index report_methodology_report_version_id_fkey_idx on curated.report_emisison (report_version_id)
+create index report_methodology_report_methodology_id_fkey_idx on curated.report_methodology (report_methodology_id);
+create index report_methodology_report_emission_id_fkey_idx on curated.report_methodology (report_emission_id);
+create index report_methodology_facility_report_id_fkey_idx on curated.report_methodology (facility_report_id);
+create index report_methodology_report_version_id_fkey_idx on curated.report_methodology (report_version_id);
 
-comment on materialized_view curated.report_emission is 'A curated materialized view of reported methodology data in the obps database. Base table is erc.report_methodology.'
+comment on materialized view curated.report_methodology is 'A curated materialized view of reported methodology data in the obps database. Base table is erc.report_methodology.';
