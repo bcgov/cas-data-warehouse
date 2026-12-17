@@ -9,12 +9,19 @@ create materialized view curated.report_methodology as
                 kv.value, 
                 rv.is_latest_submitted,
                 rm.id as report_methodology_id,
-                rm.report_emission_id, 
+                rm.report_emission_id,
+                ra.facility_report_id,
                 rm.report_version_id
                 
             from erc.report_methodology rm
             join erc.methodology m
                 on m.id = rm.methodology_id
+            join erc.report_emission re
+                on re.id = rm.report_emission_id
+            join erc.report_source_type rst
+                on rst.id = re.report_source_type_id
+            join erc.report_activity ra
+                on ra.id = rst.report_activity_id
             join erc.report_version rv
                 on rv.id = rm.report_version_id,
             lateral jsonb_each_text(rm.json_data) AS kv
@@ -28,6 +35,7 @@ create materialized view curated.report_methodology as
         x.is_latest_submitted, 
         x.report_methodology_id, 
         x.report_emission_id, 
+        x.facility_report_id,
         x.report_version_id 
     from x 
     join erc.reporting_field rf on rf.slug = x.key

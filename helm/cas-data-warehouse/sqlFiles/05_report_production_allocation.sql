@@ -12,6 +12,7 @@ create materialized view curated.report_production_allocation as
         rpea.allocated_quantity as tco2e_allocated_to_product,
         rv.is_latest_submitted,
         rpea.id as report_product_emission_allocation_id,
+        rp.facility_report_id,
         rv.id as report_version_id,
         p.id as product_id,
 		op.id as operation_id,
