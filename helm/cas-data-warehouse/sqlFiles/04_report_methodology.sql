@@ -1,5 +1,5 @@
-drop materialized view if exists bi.report_methodology;
-create materialized view bi.report_methodology as
+drop materialized view if exists curated.report_methodology;
+create materialized view curated.report_methodology as
 (
     with x as(
         select 

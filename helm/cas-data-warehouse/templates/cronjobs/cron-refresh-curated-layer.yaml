@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: {{ template "cas-data-warehouse.fullname" . }}-refresh-bi-layer
+  name: {{ template "cas-data-warehouse.fullname" . }}-refresh-curated-layer
   labels:
 {{ include "cas-data-warehouse.labels" . | indent 4 }}
   annotations:
@@ -82,10 +82,10 @@ spec:
 
                   # Iterate over the array
                   for item in "${MV_ARRAY[@]}"; do
-                    psql -c "refresh materialized view bi.$item with data"
+                    psql -c "refresh materialized view curated.$item with data"
                   done                  
 
-                  echo "BI schema refresh completed successfully.";
+                  echo "curated schema refresh completed successfully.";
           volumes:
           - name: pgpass
             emptyDir:

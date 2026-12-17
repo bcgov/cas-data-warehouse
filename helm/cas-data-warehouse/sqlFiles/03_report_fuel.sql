@@ -1,5 +1,5 @@
-drop materialized view if exists bi.report_fuel;
-create materialized view bi.report_fuel as
+drop materialized view if exists curated.report_fuel;
+create materialized view curated.report_fuel as
 (
     select 
         r.reporting_year_id as reporting_year,

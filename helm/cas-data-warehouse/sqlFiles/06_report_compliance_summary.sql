@@ -1,5 +1,5 @@
-drop materialized view if exists bi.report_compliance_summary;
-create materialized view bi.report_compliance_summary as
+drop materialized view if exists curated.report_compliance_summary;
+create materialized view curated.report_compliance_summary as
 (
     select 
         r.reporting_year_id as reporting_year,

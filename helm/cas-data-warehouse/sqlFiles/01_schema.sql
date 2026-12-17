@@ -1,1 +1,1 @@
-create schema if not exists bi;
+create schema if not exists curated;
