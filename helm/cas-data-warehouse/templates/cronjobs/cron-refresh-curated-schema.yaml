@@ -1,16 +1,16 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: {{ template "cas-data-warehouse.fullname" . }}-refresh-curated-layer
+  name: {{ template "cas-data-warehouse.fullname" . }}-refresh-curated-schema
   labels:
 {{ include "cas-data-warehouse.labels" . | indent 4 }}
   annotations:
-    "helm.sh/hook": "post-upgrade,post-install"
+    "helm.sh/hook": "pre-upgrade,pre-install"
     "helm.sh/hook-delete-policy": "before-hook-creation"
     "helm.sh/hook-weight": "-5"
 spec:
-  # suspend: true # This cron job is intended to be triggered manually
-  schedule: "5 * * * *"
+  suspend: true # This cron job is intended to be triggered manually
+  schedule: "0 * * * *"
   successfulJobsHistoryLimit: 1
   jobTemplate:
     spec:
@@ -70,7 +70,7 @@ spec:
                 - -c
                 - |
                   set -euo pipefail;
-                  echo "Refreshing Materialized Views in Business Intelligence schema...";
+                  echo "Refreshing Materialized Views in curated schema...";
 
                   export PGHOST=$WAREHOUSE_HOST;
                   export PGPORT=$WAREHOUSE_PORT;

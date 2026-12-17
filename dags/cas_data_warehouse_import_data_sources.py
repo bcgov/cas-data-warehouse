@@ -39,6 +39,10 @@ def import_data_sources():
     def bciers_import_step():
         trigger_k8s_cronjob('cas-data-warehouse-bciers-import', namespace)
 
-    swrs_import_step() >> bciers_import_step()
+    @task(trigger_rule="all_done")
+    def refresh_curated_schema_step():
+        trigger_k8s_cronjob('cas-data-warehouse-refresh-curated-schema', namespace)
+
+    swrs_import_step() >> bciers_import_step() >> refresh_curated_schema_step()
 
 import_data_sources()
