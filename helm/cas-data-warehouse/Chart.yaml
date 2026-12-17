@@ -3,7 +3,7 @@ name: cas-data-warehouse
 description: A Helm chart to deploy the CAS Data Warehouse
 
 type: application
-version: 0.1.0
+version: 0.2.0
 appVersion: "1.0.0"
 
 dependencies:
